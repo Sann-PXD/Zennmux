@@ -35,7 +35,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
@@ -64,6 +63,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -344,7 +344,11 @@ private fun TerminalPanel(
                 onClick = { clipboard.setText(AnnotatedString(output)) },
                 modifier = Modifier.size(32.dp),
             ) {
-                Icon(Icons.Default.ContentCopy, contentDescription = "Copy terminal output", modifier = Modifier.size(15.dp))
+                Icon(
+                    painter = painterResource(R.drawable.ic_copy),
+                    contentDescription = "Copy terminal output",
+                    modifier = Modifier.size(15.dp),
+                )
             }
         }
         Spacer(Modifier.height(7.dp))
